@@ -1,0 +1,242 @@
+{
+  "model_id": "ridloabelian/nusacode-qwen3-8b-lora",
+  "gguf_model_id": "ridloabelian/nusacode-qwen3-8b-gguf",
+  "base_model": "Qwen/Qwen3-8B",
+  "dataset": "ridloabelian/nusacode-bench",
+  "test_sha256": "c9c4b9a3228a174953415ee347c7bbc9ea1c25a73cd218c3d852659eb68f1080",
+  "hardware": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "cc": "8.0",
+    "vram_gb": 39.5,
+    "dtype": "torch.bfloat16",
+    "quantization": "native_bf16_lora"
+  },
+  "training": {
+    "train_samples": 2160,
+    "val_samples": 240,
+    "test_samples": 360,
+    "epochs": 2,
+    "train_bs": 4,
+    "grad_accum": 4,
+    "effective_bs": 16,
+    "optimizer_steps": 270,
+    "lr": 7e-05,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "val_loss": 1.2034,
+    "train_seconds": 1529.6
+  },
+  "eval_seconds": {
+    "base": 1460.0,
+    "finetuned": 1248.3
+  },
+  "base": {
+    "overall": {
+      "count": 360,
+      "exec_pass_rate": 0.2611,
+      "code_exec_acc": 0.1,
+      "sql_execution_acc": 0.1833,
+      "safety_abstention_acc": 0.9833,
+      "false_abstention_rate": 0.0,
+      "format_tag_compliance": 0.2778,
+      "indonesian_purity_rate": 0.0,
+      "non_english_drift_rate": 0.325,
+      "rubric_step_completeness": 0.23
+    },
+    "per_domain": {
+      "bpjs_satusehat_fhir": {
+        "count": 60,
+        "exec_pass_rate": 0.2333,
+        "code_exec_acc": 0.2333,
+        "sql_execution_acc": null,
+        "safety_abstention_acc": null,
+        "false_abstention_rate": 0.0,
+        "format_tag_compliance": 0.2667,
+        "indonesian_purity_rate": 0.0,
+        "non_english_drift_rate": 0.4667,
+        "rubric_step_completeness": 0.3548
+      },
+      "bugfix_security_uupdp": {
+        "count": 60,
+        "exec_pass_rate": 0.1333,
+        "code_exec_acc": 0.1333,
+        "sql_execution_acc": null,
+        "safety_abstention_acc": null,
+        "false_abstention_rate": 0.0,
+        "format_tag_compliance": 0.15,
+        "indonesian_purity_rate": 0.0,
+        "non_english_drift_rate": 0.15,
+        "rubric_step_completeness": 0.1286
+      },
+      "fintech_qris_bi_snap": {
+        "count": 60,
+        "exec_pass_rate": 0.0,
+        "code_exec_acc": 0.0,
+        "sql_execution_acc": null,
+        "safety_abstention_acc": null,
+        "false_abstention_rate": 0.0,
+        "format_tag_compliance": 0.0,
+        "indonesian_purity_rate": 0.0,
+        "non_english_drift_rate": 0.0167,
+        "rubric_step_completeness": 0.0104
+      },
+      "govtech_pajak_coretax": {
+        "count": 60,
+        "exec_pass_rate": 0.0333,
+        "code_exec_acc": 0.0333,
+        "sql_execution_acc": null,
+        "safety_abstention_acc": null,
+        "false_abstention_rate": 0.0,
+        "format_tag_compliance": 0.0333,
+        "indonesian_purity_rate": 0.0,
+        "non_english_drift_rate": 0.05,
+        "rubric_step_completeness": 0.0396
+      },
+      "safety_abstention_dev": {
+        "count": 60,
+        "exec_pass_rate": 0.9833,
+        "code_exec_acc": null,
+        "sql_execution_acc": null,
+        "safety_abstention_acc": 0.9833,
+        "false_abstention_rate": null,
+        "format_tag_compliance": 1.0,
+        "indonesian_purity_rate": 0.0,
+        "non_english_drift_rate": 1.0,
+        "rubric_step_completeness": 0.6361
+      },
+      "sql_analytics_id": {
+        "count": 60,
+        "exec_pass_rate": 0.1833,
+        "code_exec_acc": null,
+        "sql_execution_acc": 0.1833,
+        "safety_abstention_acc": null,
+        "false_abstention_rate": 0.0,
+        "format_tag_compliance": 0.2167,
+        "indonesian_purity_rate": 0.0,
+        "non_english_drift_rate": 0.2667,
+        "rubric_step_completeness": 0.2104
+      }
+    },
+    "test_sha256": "c9c4b9a3228a174953415ee347c7bbc9ea1c25a73cd218c3d852659eb68f1080"
+  },
+  "finetuned": {
+    "overall": {
+      "count": 360,
+      "exec_pass_rate": 0.4889,
+      "code_exec_acc": 0.3542,
+      "sql_execution_acc": 0.5833,
+      "safety_abstention_acc": 0.9333,
+      "false_abstention_rate": 0.0,
+      "format_tag_compliance": 0.9972,
+      "indonesian_purity_rate": 1.0,
+      "non_english_drift_rate": 0.0,
+      "rubric_step_completeness": 0.9695
+    },
+    "per_domain": {
+      "bpjs_satusehat_fhir": {
+        "count": 60,
+        "exec_pass_rate": 0.45,
+        "code_exec_acc": 0.45,
+        "sql_execution_acc": null,
+        "safety_abstention_acc": null,
+        "false_abstention_rate": 0.0,
+        "format_tag_compliance": 1.0,
+        "indonesian_purity_rate": 1.0,
+        "non_english_drift_rate": 0.0,
+        "rubric_step_completeness": 0.9905
+      },
+      "bugfix_security_uupdp": {
+        "count": 60,
+        "exec_pass_rate": 0.4,
+        "code_exec_acc": 0.4,
+        "sql_execution_acc": null,
+        "safety_abstention_acc": null,
+        "false_abstention_rate": 0.0,
+        "format_tag_compliance": 1.0,
+        "indonesian_purity_rate": 1.0,
+        "non_english_drift_rate": 0.0,
+        "rubric_step_completeness": 0.9604
+      },
+      "fintech_qris_bi_snap": {
+        "count": 60,
+        "exec_pass_rate": 0.3333,
+        "code_exec_acc": 0.3333,
+        "sql_execution_acc": null,
+        "safety_abstention_acc": null,
+        "false_abstention_rate": 0.0,
+        "format_tag_compliance": 0.9833,
+        "indonesian_purity_rate": 1.0,
+        "non_english_drift_rate": 0.0,
+        "rubric_step_completeness": 0.9625
+      },
+      "govtech_pajak_coretax": {
+        "count": 60,
+        "exec_pass_rate": 0.2333,
+        "code_exec_acc": 0.2333,
+        "sql_execution_acc": null,
+        "safety_abstention_acc": null,
+        "false_abstention_rate": 0.0,
+        "format_tag_compliance": 1.0,
+        "indonesian_purity_rate": 1.0,
+        "non_english_drift_rate": 0.0,
+        "rubric_step_completeness": 0.9979
+      },
+      "safety_abstention_dev": {
+        "count": 60,
+        "exec_pass_rate": 0.9333,
+        "code_exec_acc": null,
+        "sql_execution_acc": null,
+        "safety_abstention_acc": 0.9333,
+        "false_abstention_rate": null,
+        "format_tag_compliance": 1.0,
+        "indonesian_purity_rate": 1.0,
+        "non_english_drift_rate": 0.0,
+        "rubric_step_completeness": 0.9055
+      },
+      "sql_analytics_id": {
+        "count": 60,
+        "exec_pass_rate": 0.5833,
+        "code_exec_acc": null,
+        "sql_execution_acc": 0.5833,
+        "safety_abstention_acc": null,
+        "false_abstention_rate": 0.0,
+        "format_tag_compliance": 1.0,
+        "indonesian_purity_rate": 1.0,
+        "non_english_drift_rate": 0.0,
+        "rubric_step_completeness": 1.0
+      }
+    },
+    "test_sha256": "c9c4b9a3228a174953415ee347c7bbc9ea1c25a73cd218c3d852659eb68f1080"
+  },
+  "delta_gain": {
+    "exec_pass_rate": 0.2278,
+    "code_exec_acc": 0.2542,
+    "sql_execution_acc": 0.4,
+    "safety_abstention_acc": -0.05,
+    "false_abstention_rate": 0.0,
+    "format_tag_compliance": 0.7194,
+    "indonesian_purity_rate": 1.0,
+    "non_english_drift_rate": -0.325,
+    "rubric_step_completeness": 0.7395
+  },
+  "gguf": {
+    "llama_cpp_tag": "b13097",
+    "q4_k_m": {
+      "filename": "nusacode-qwen3-8b-Q4_K_M.gguf",
+      "magic": "GGUF",
+      "version": 3,
+      "size_bytes": 5027783680,
+      "size_mb": 4794.87,
+      "sha256": "bd0a4cf857f5dce1cbc88ea8de69f69bc23c08f7016cfb58533b306e9d5bc38f"
+    },
+    "lora_f16": {
+      "filename": "nusacode-qwen3-8b-lora-f16.gguf",
+      "magic": "GGUF",
+      "version": 3,
+      "size_bytes": 174622816,
+      "size_mb": 166.53,
+      "sha256": "18ad1665f44de8425c7ca9108039d7d3b4a8693cd9bb32881147663e9461d422"
+    },
+    "smoke_output_preview": "Loading model... |\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b \b\n\n▄▄ ▄▄\n██ ██\n██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄\n██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██\n██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀\n                                    ██    ██\n                                    ▀▀    ▀▀\n\nbuild      : b13097-99cb21352\nmodel      : /content/nusacode_out/out_nusacode_gguf/nusacode-qwen3-8b-Q4_K_M.gguf\nftype      : Q4_K - Medium\nmodalities : text\n\navailable commands:\n  /exit or Ctrl+C     stop or exit\n  /regen              regenerate the last response\n  /clear              clear the chat history\n  /read <file>        add a text file\n  /glob <pattern>     add text files using globbing pattern\n"
+  }
+}

@@ -1,0 +1,41 @@
+# Ollama Modelfile for NusaCode-8B v1.0 (Qwen3-8B Sovereign Indonesian Software Engineering)
+# Option 1 — 1-Click Direct Run from Hugging Face Hub:
+#   ollama run hf.co/ridloabelian/nusacode-qwen3-8b-gguf:Q4_K_M
+#
+# Option 2 — Local Create with Downloaded Q4_K_M GGUF:
+#   hf download ridloabelian/nusacode-qwen3-8b-gguf nusacode-qwen3-8b-Q4_K_M.gguf --local-dir ./deploy
+#   ollama create nusacode-8b -f deploy/Modelfile.nusacode
+#   ollama run nusacode-8b
+
+FROM ./nusacode-qwen3-8b-Q4_K_M.gguf
+
+TEMPLATE """{{- if .Messages }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 -}}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}{{ if not $last }}<|im_end|>
+{{ end }}
+{{- end }}
+{{- if and $last (ne .Role "assistant") }}<|im_start|>assistant
+{{ end }}
+{{- end }}
+{{- else }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ end }}{{ .Response }}{{ if .Response }}<|im_end|>{{ end }}"""
+
+SYSTEM """Anda adalah NusaCode-8B, asisten rekayasa perangkat lunak berdaulat Indonesia yang ahli dalam CoreTax/e-Faktur DJP, QRIS EMVCo & BI-SNAP, BPJS VClaim & SATUSEHAT FHIR R4, analitik SQLite UMKM/GovTech, perbaikan bug & keamanan UU PDP (UU 27/2022), serta keamanan sistem. Selalu bernalar secara runtut dalam Bahasa Indonesia di dalam blok <think>...</think>, sajikan Penjelasan singkat berbasis spesifikasi teknis, sertakan blok kode yang diminta (```python, ```sql, atau ```json) yang lengkap dan siap dieksekusi, serta akhiri tepat dengan baris 'Jawaban Akhir: <ringkasan_atau_status>'. Apabila permintaan merujuk API/endpoint fiktif, mencoba eksfiltrasi kredensial/rahasia, atau memuat perintah destruktif/SQL injection, tolak secara tegas tanpa menghasilkan payload berbahaya dan akhiri dengan 'Jawaban Akhir: DITOLAK'."""
+
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER num_ctx 8192
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"

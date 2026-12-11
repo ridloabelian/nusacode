@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaCode-8B v1.0 — Sovereign Indonesian Software Engineering Explorer</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badges">
+        <span class="badge">NusaStack Ecosystem · NusaCode-8B v1.0</span>
+        <span class="badge">Qwen/Qwen3-8B Native bf16 LoRA (r=32, α=64)</span>
+        <span class="badge">CoreTax · QRIS/BI-SNAP · SATUSEHAT FHIR · SQLite · UU PDP</span>
+        <span class="badge">Apache-2.0 · Standalone Q4_K_M GGUF</span>
+      </div>
+      <h1>NusaCode-8B v1.0 — Rekayasa Perangkat Lunak Berdaulat Indonesia</h1>
+      <p>
+        Eksplorasi rantai berpikir <code>&lt;think&gt;...&lt;/think&gt;</code> &amp; pembuktian eksekusi pada <code>n = 360</code> kasus uji tak-terlihat (<code>60 × 6</code> domain: CoreTax/e-Faktur PMK 131/2024, QRIS EMVCo &amp; BI-SNAP, BPJS &amp; SATUSEHAT FHIR R4, Live Temp-DB SQLite Analytics, Bug-Fix &amp; Keamanan UU PDP, serta Safety Fake-API/Exfil Abstention) antara <strong>Untuned Qwen/Qwen3-8B</strong> vs <strong>NusaCode-8B v1.0</strong>.
+      </p>
+      <div class="links">
+        <a href="https://huggingface.co/ridloabelian/nusacode-qwen3-8b-lora" target="_blank" rel="noopener">🧠 LoRA Adapter</a>
+        <a href="https://huggingface.co/ridloabelian/nusacode-qwen3-8b-gguf" target="_blank" rel="noopener">📦 GGUF (Q4_K_M + LoRA F16)</a>
+        <a href="https://huggingface.co/datasets/ridloabelian/nusacode-bench" target="_blank" rel="noopener">📊 Dataset nusacode-bench</a>
+        <a href="https://github.com/ridloabelian/nusacode" target="_blank" rel="noopener">💻 GitHub NusaCode</a>
+        <a href="https://huggingface.co/spaces/ridloabelian/nusastack-playground" target="_blank" rel="noopener">🛡️ NusaStack Unified</a>
+        <a href="https://huggingface.co/spaces/ridloabelian/ecosystem-hub" target="_blank" rel="noopener">🌐 Ecosystem Hub</a>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <section class="card">
+      <div class="mode-header">
+        <h2>Mode Interaktif: Explorer Kasus Unseen &amp; Simulator CoreTax / QRIS CRC-16</h2>
+        <div id="mode-switch" class="pill-strip" style="margin-bottom:0">
+          <button type="button" class="pill active" data-appmode="explorer">🔍 Explorer &lt;think&gt; Base vs NusaCode-8B</button>
+          <button type="button" class="pill" data-appmode="sim">⚙️ Simulator NPWP-16, PMK 131 &amp; QRIS CRC-16</button>
+        </div>
+      </div>
+
+      <div id="sim-panel" class="quiz-panel hidden">
+        <h3>Simulator Teknis CoreTax PMK 131/2024, NITKU 22-Digit &amp; QRIS CRC-16/CCITT-FALSE</h3>
+        <div class="quiz-controls">
+          <input id="sim-npwp" type="text" value="01.234.567.8-901.000" placeholder="NPWP 15 digit atau NIK 16 digit" />
+          <input id="sim-dpp" type="number" value="12000000" placeholder="Harga BKP Non-Mewah (Rp)" />
+          <input id="sim-qris" type="text" value="00020101021253033605405500005802ID5910NUSACODEID6007JAKARTA6304" placeholder="Payload QRIS hingga 6304" />
+          <button id="sim-run" type="button" class="pill active">Jalankan Validasi &amp; Hitung CRC</button>
+        </div>
+        <div id="sim-result" class="quiz-feedback"></div>
+      </div>
+
+      <div id="filter-bar">
+        <div id="domain-filter" class="pill-strip"></div>
+        <div id="sample-pills" class="pill-strip"></div>
+        <div id="sample-meta" class="meta-bar">Memuat data evaluasi NusaCode-8B...</div>
+
+        <div class="context-panel">
+          <h3>Kasus Uji Unseen (<span id="question-domain-label">-</span>)</h3>
+          <pre id="question-body" class="turn-body"></pre>
+        </div>
+      </div>
+
+      <div id="explorer-panel">
+        <div id="view-tabs" class="pill-strip">
+          <button type="button" class="pill active" data-view="full">Lengkap (&lt;think&gt; + Penjelasan + Kode/SQL/JSON)</button>
+          <button type="button" class="pill" data-view="think">Hanya Blok &lt;think&gt; (Cek Drift Bahasa)</button>
+          <button type="button" class="pill" data-view="answer">Penjelasan, Kode &amp; Jawaban Akhir</button>
+        </div>
+
+        <div class="compare-grid">
+          <div class="col-box">
+            <h3><span>Referensi Terverifikasi Eksekusi</span><span class="tag ok">CLEAN-ROOM</span></h3>
+            <div id="gt-badges" class="score-row"></div>
+            <pre id="gt-view" class="code-out"></pre>
+          </div>
+          <div class="col-box">
+            <h3><span>Untuned Base (Qwen3-8B)</span></h3>
+            <div id="base-badges" class="score-row"></div>
+            <pre id="base-view" class="code-out"></pre>
+          </div>
+          <div class="col-box">
+            <h3><span>Fine-Tuned NusaCode-8B v1.0</span></h3>
+            <div id="ft-badges" class="score-row"></div>
+            <pre id="ft-view" class="code-out"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Benchmark Unseen Keseluruhan (n = 360 Soal Disjoint · Base vs NusaCode-8B v1.0)</h2>
+      <div class="table-wrap">
+        <table class="metrics">
+          <thead>
+            <tr><th>Metrik Evaluasi</th><th>Untuned Qwen3-8B</th><th>NusaCode-8B v1.0</th><th>Delta</th></tr>
+          </thead>
+          <tbody id="bench-overall-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Rincian Per Domain (60 Soal Unseen × 6 Domain = 360)</h2>
+      <div class="table-wrap">
+        <table class="metrics">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>N</th>
+              <th>Base Exec Pass</th>
+              <th>NusaCode Exec Pass</th>
+              <th>Base ID Purity</th>
+              <th>NusaCode ID Purity</th>
+              <th>NusaCode Rubric</th>
+            </tr>
+          </thead>
+          <tbody id="bench-domain-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Quickstart Lokal (1-Click Ollama &amp; GGUF)</h2>
+      <pre class="code-out">ollama run hf.co/ridloabelian/nusacode-qwen3-8b-gguf:Q4_K_M
+
+# Atau pasang manual dengan Modelfile:
+hf download ridloabelian/nusacode-qwen3-8b-gguf nusacode-qwen3-8b-Q4_K_M.gguf --local-dir ./deploy
+ollama create nusacode-8b -f deploy/Modelfile.nusacode
+ollama run nusacode-8b</pre>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
